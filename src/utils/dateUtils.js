@@ -9,6 +9,8 @@ export const getDateInputValue = (date = new Date()) => {
     return `${year}-${month}-${day}`;
 };
 
+export const formatDateTimeForApi = (date, time = '00:00:00') => `${date}T${time}+05:30`;
+
 const getDateOnlyValue = (dateString) => {
     if (dateString instanceof Date && !isNaN(dateString.getTime())) {
         return getDateInputValue(dateString);

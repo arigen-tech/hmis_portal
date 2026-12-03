@@ -1022,7 +1022,7 @@ export function AppointmentModals({
                           className="form-control"
                           value={newBookingDate}
                           onChange={(e) => setNewBookingDate(e.target.value)}
-                          min={new Date().toISOString().split('T')[0]}
+                          min={getDateInputValue()}
                         />
                       </div>
                     </div>
@@ -1217,7 +1217,7 @@ export function AppointmentModals({
                           className="form-control"
                           value={newBookingDate}
                           onChange={(e) => setNewBookingDate(e.target.value)}
-                          min={new Date().toISOString().split('T')[0]}
+                          min={getDateInputValue()}
                         />
                       </div>
                     </div>
