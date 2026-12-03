@@ -4,7 +4,7 @@ import { apiService } from '../services/apiService';
 import { ENDPOINTS } from '../constants/apiEndpoints';
 import PdfViewer from '../components/PdfViewer';
 import { VISIT_STATUS, APPOINTMENT_TYPE, MODAL_TYPE } from '../constants';
-import { isDateTodayOrFuture } from '../utils/dateUtils';
+import { getDateInputValue, isDateTodayOrFuture } from '../utils/dateUtils';
 
 import { 
   useToast, useStoredSession, useMasterData, useAppointmentModal, 
@@ -97,7 +97,7 @@ export default function MyAppointments() {
   // Diagnostic Test Booking State
   const [newBookingTest, setNewBookingTest] = useState('X-Ray Chest (PA View)');
   const [newBookingHospital, setNewBookingHospital] = useState('ARI Hospital, Delhi');
-  const [newBookingDate, setNewBookingDate] = useState(new Date().toISOString().split('T')[0]);
+  const [newBookingDate, setNewBookingDate] = useState(getDateInputValue());
   const [newBookingTime, setNewBookingTime] = useState('Tue, 02:00 PM');
   const [isBookingTest, setIsBookingTest] = useState(false);
 
@@ -255,7 +255,7 @@ export default function MyAppointments() {
   };
 
   const handleOpenBookModal = (type) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = getDateInputValue();
     if (type === APPOINTMENT_TYPE.LAB) {
       setNewBookingTest('Complete Blood Count (CBC)');
       setNewBookingHospital('ARI Hospital, Delhi');

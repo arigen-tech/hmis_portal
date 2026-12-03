@@ -4,7 +4,7 @@ import { apiService } from '../services/apiService';
 import { ENDPOINTS } from '../constants/apiEndpoints';
 import AlertNotification from '../components/AlertNotification';
 import { loadRazorpayScript } from '../utils/loadRazorpay';
-import { parseTimeToMinutes } from '../utils/dateUtils';
+import { formatDateTimeForApi, parseTimeToMinutes } from '../utils/dateUtils';
 
 export default function BookAppointment({ defaultView = 'listing' }) {
   const navigate = useNavigate();
@@ -484,9 +484,9 @@ export default function BookAppointment({ defaultView = 'listing' }) {
               {
                 id: null,
                 tokenNo: rawSlot ? rawSlot.tokenNo.toString() : "0",
-                tokenStartTime: `${selectedOption?.apiDate}T${rawSlot ? rawSlot.startTime : '00:00:00'}Z`,
-                tokenEndTime: `${selectedOption?.apiDate}T${rawSlot ? rawSlot.endTime : '00:00:00'}Z`,
-                visitDate: `${selectedOption?.apiDate}T00:00:00Z`,
+                tokenStartTime: formatDateTimeForApi(selectedOption?.apiDate, rawSlot ? rawSlot.startTime : '00:00:00'),
+                tokenEndTime: formatDateTimeForApi(selectedOption?.apiDate, rawSlot ? rawSlot.endTime : '00:00:00'),
+                visitDate: formatDateTimeForApi(selectedOption?.apiDate),
                 departmentId: deptId,
                 doctorId: parseInt(rawDoctorId) || 0,
                 doctorName: selectedDoctor.name,
