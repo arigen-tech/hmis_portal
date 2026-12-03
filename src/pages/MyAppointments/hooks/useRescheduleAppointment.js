@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { apiService } from '../../../services/apiService';
 import { ENDPOINTS, APPOINTMENT_TYPE, DEPT_CODE } from '../../../constants';
-import { getDateInputValue, isDateTodayOrFuture, parseTimeToMinutes } from '../../../utils/dateUtils';
+import { formatDateTimeForApi, getDateInputValue, isDateTodayOrFuture, parseTimeToMinutes } from '../../../utils/dateUtils';
 
 export function useRescheduleAppointment({ showToast, onRefresh }) {
   const [rescheduleDate, setRescheduleDate] = useState('');
@@ -120,7 +120,7 @@ export function useRescheduleAppointment({ showToast, onRefresh }) {
 
       let apiStartTime = null;
       let apiEndTime = null;
-      let payloadVisitDate = `${rescheduleDate}T00:00:00Z`;
+      let payloadVisitDate = formatDateTimeForApi(rescheduleDate);
       let payloadSessionId = null;
       let payloadTokenNumber = selectedAppointment.tokenNo && selectedAppointment.tokenNo !== '-' ? Number(selectedAppointment.tokenNo) : null;
       
@@ -135,12 +135,12 @@ export function useRescheduleAppointment({ showToast, onRefresh }) {
           const timeSlotIndex = availableTimeSlots.indexOf(selectedTimeSlot);
           if (timeSlotIndex !== -1 && rawTimeSlots[timeSlotIndex]) {
              const raw = rawTimeSlots[timeSlotIndex];
-             apiStartTime = `${rescheduleDate}T${raw.startTime}Z`;
-             apiEndTime = `${rescheduleDate}T${raw.endTime}Z`;
+             apiStartTime = formatDateTimeForApi(rescheduleDate, raw.startTime);
+             apiEndTime = formatDateTimeForApi(rescheduleDate, raw.endTime);
              if (raw.tokenNo) payloadTokenNumber = raw.tokenNo;
           } else {
-             apiStartTime = `${rescheduleDate}T00:00:00Z`;
-             apiEndTime = `${rescheduleDate}T00:00:00Z`;
+             apiStartTime = formatDateTimeForApi(rescheduleDate);
+             apiEndTime = formatDateTimeForApi(rescheduleDate);
           }
       } else {
          apiStartTime = null;
