@@ -11,15 +11,17 @@ import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import GuestLanding from './pages/GuestLanding';
 
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
       <Routes>
+        <Route path="/" element={<GuestLanding />} />
+
         {/* Public Routes (Only accessible when logged out) */}
         <Route element={<PublicRoute />}>
-          <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/forget-password" element={<ForgotPassword />} />
