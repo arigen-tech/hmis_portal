@@ -224,11 +224,19 @@ export function AppointmentModals({
                         </div>
                         <div className="d-flex justify-content-between mb-2">
                           <span className="text-muted">Hospital / Facility:</span>
-                          <span>{selectedAppointment.hospital} ({selectedAppointment.location || selectedAppointment.room})</span>
+                          <span>
+                            {selectedAppointment.hospital}
+                            {(selectedAppointment.location || selectedAppointment.room)
+                              ? ` (${selectedAppointment.location || selectedAppointment.room})`
+                              : ''}
+                          </span>
                         </div>
                         <div className="d-flex justify-content-between mb-2">
                           <span className="text-muted">Appointment Slot:</span>
-                          <span>{selectedAppointment.date} ({selectedAppointment.dayTime})</span>
+                          <span>
+                            {selectedAppointment.date}
+                            {selectedAppointment.dayTime ? ` (${selectedAppointment.dayTime})` : ''}
+                          </span>
                         </div>
                         <hr />
                         <div className="d-flex justify-content-between mb-2">
