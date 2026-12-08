@@ -35,6 +35,9 @@ export default function App() {
             <Route path="/book-opd-consultation" element={<BookAppointment />} />
             <Route path="/booking" element={<BookAppointment />} />
             <Route path="/book-radiology-and-lab-test" element={<BookLabTest />} />
+            <Route path="/book-lab-test" element={<BookLabTest />} />
+            <Route path="/book-radiology-test" element={<BookLabTest initialMode="radiology" />} />
+            <Route path="/book-radiology" element={<BookLabTest initialMode="radiology" />} />
             <Route path="/appointments" element={<MyAppointments />} />
             <Route path="/my-appointments" element={<MyAppointments />} />
             <Route path="/health-records" element={<HealthRecords />} />
