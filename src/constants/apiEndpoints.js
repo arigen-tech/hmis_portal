@@ -23,6 +23,7 @@ export const ENDPOINTS = {
   },
   MASTER: {
     GET_ALL_HOSPITALS: '/master/hospitalResponse/getAll/1',
+    GET_OPD_DEPARTMENTS: '/master/department/allForDropdowns?departmentTypeCode=OPD',
     CANCEL_REASON_MASTER: '/master/cancel-payment-reason/1',
     PAYMENT_GATEWAY: '/master/paymentGateway/getAll/1',
     GET_OPD_SESSIONS: '/master/opd-session/getAll/1',
