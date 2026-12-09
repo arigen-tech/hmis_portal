@@ -10,6 +10,8 @@ export const getDateInputValue = (date = new Date()) => {
 };
 
 export const formatDateTimeForApi = (date, time = '00:00:00') => `${date}T${time}+05:30`;
+export const formatDateTimeForApiWithoutTimezone = (date, time = '00:00:00') => `${date}T${time}`;
+
 
 const getDateOnlyValue = (dateString) => {
     if (dateString instanceof Date && !isNaN(dateString.getTime())) {
