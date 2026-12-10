@@ -56,7 +56,7 @@ export default function Navbar() {
     if (!dobString) return '';
     const dob = new Date(dobString);
     const today = new Date();
-    
+
     let years = today.getFullYear() - dob.getFullYear();
     let months = today.getMonth() - dob.getMonth();
     let days = today.getDate() - dob.getDate();
@@ -179,7 +179,7 @@ export default function Navbar() {
   useEffect(() => {
     const activeData = localStorage.getItem('patientDetails');
     const listData = localStorage.getItem('patientList');
-    
+
     if (activeData) {
       try {
         const storedActive = JSON.parse(activeData);
@@ -196,7 +196,7 @@ export default function Navbar() {
         setPatientData(parsedActive);
         setActivePatientId(parsedActive.patientId || 1);
         setNewMemberForm(prev => ({ ...prev, mobileNo: parsedActive.patientPhoneNumber || parsedActive.mobileNo || '' }));
-        
+
         if (Array.isArray(parsedList) && parsedList.length > 0) {
           const mappedPatients = parsedList.map(p => ({
             id: p.patientId,
@@ -233,7 +233,7 @@ export default function Navbar() {
         const data = await apiService.get(ENDPOINTS.MASTER.GET_ALL_HOSPITALS);
         if (data.status === 200 && data.response) {
           setHospitals(data.response);
-          
+
           const storedHospital = localStorage.getItem('selectedHospital');
           if (storedHospital) {
             setActiveHospital(JSON.parse(storedHospital));
@@ -334,12 +334,12 @@ export default function Navbar() {
 
   const handleAddFamilyMember = async (e) => {
     e.preventDefault();
-    
+
     // Split emergency contact name
     const emerParts = (newMemberForm.emergencyContactName || '').trim().split(' ');
     const emerFn = emerParts[0] || '';
     const emerLn = emerParts.slice(1).join(' ') || '';
-    
+
     // Get city name from district array
     const selectedDistrict = masterDistricts.find(d => String(d.id) === String(newMemberForm.city));
     const patientCity = selectedDistrict ? selectedDistrict.districtName : '';
@@ -374,10 +374,10 @@ export default function Navbar() {
       if (response && response.status === 200 && response.response && response.response.patient) {
         showToast('Family member added successfully!');
         setShowFamilyModal(false);
-        
+
         // Extract new patient data
         const newPatient = response.response.patient;
-        
+
         // Find relation name
         const selectedRelation = masterRelations.find(r => String(r.id) === String(newMemberForm.relation));
         const relationName = selectedRelation ? selectedRelation.relationName : 'Family Member';
@@ -413,7 +413,7 @@ export default function Navbar() {
         const currentListStr = localStorage.getItem('patientList');
         let currentList = [];
         if (currentListStr) {
-          try { currentList = JSON.parse(currentListStr); } catch (e) {}
+          try { currentList = JSON.parse(currentListStr); } catch (e) { }
         }
         currentList.push(newPatientData);
         localStorage.setItem('patientList', JSON.stringify(currentList));
@@ -507,7 +507,7 @@ export default function Navbar() {
     localStorage.setItem('selectedHospital', JSON.stringify(hospital));
     setShowHospitalMenu(false);
     showToast(`Switched to ${hospital.hospitalName}`);
-    
+
     window.dispatchEvent(new Event('hospitalSwitched'));
     setTimeout(() => {
       window.location.reload();
@@ -581,7 +581,7 @@ export default function Navbar() {
         setActivePatientId(newPatientDetails.patientId || patient.id);
         setPatientData(newPatientDetails);
         localStorage.setItem('patientDetails', JSON.stringify(newPatientDetails));
-        
+
         window.dispatchEvent(new Event('patientSwitched'));
         showToast(`Switched to ${newPatientDetails.patientName || patient.name}`);
         setShowProfileMenu(false);
@@ -629,20 +629,17 @@ export default function Navbar() {
         <div className="container-fluid px-3 px-lg-5">
           {/* Left side: Logo & Brand */}
           <Link className="navbar-brand d-flex align-items-center gap-2" to="/dashboard">
-            <img 
-              src="https://i.postimg.cc/K8xgWmqf/logo-hal.png" 
-              alt="ARI-Health Logo" 
-              style={{ height: '52px', width: 'auto' }}
+            <img src="ari-health-logo.png" alt="ARI-Health Logo"
+            // src="https://i.postimg.cc/K8xgWmqf/logo-hal.png" 
             />
-           
           </Link>
-          
+
           {/* Center: Navigation Menu Toggle Button for Mobile */}
-          <button 
-            className="navbar-toggler border-0 shadow-none" 
-            type="button" 
+          <button
+            className="navbar-toggler border-0 shadow-none"
+            type="button"
             onClick={handleNavCollapse}
-            aria-expanded={!isNavCollapsed} 
+            aria-expanded={!isNavCollapsed}
             aria-label="Toggle navigation"
           >
             <span className="navbar-toggler-icon"></span>
@@ -652,8 +649,8 @@ export default function Navbar() {
           <div className={`${isNavCollapsed ? 'collapse' : ''} navbar-collapse`} id="navbarNav">
             <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <NavLink 
-                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`} 
+                <NavLink
+                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`}
                   to="/dashboard"
                   end
                 >
@@ -661,8 +658,8 @@ export default function Navbar() {
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink 
-                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`} 
+                <NavLink
+                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`}
                   to="/book-appointment"
                 >
                   Book Appointment
@@ -675,28 +672,28 @@ export default function Navbar() {
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink 
-                  className={`nav-link nav-ari-link ${isAppointmentsActive ? 'active' : ''}`} 
+                <NavLink
+                  className={`nav-link nav-ari-link ${isAppointmentsActive ? 'active' : ''}`}
                   to="/appointments"
                 >
                   My Appointments
                 </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink 
-                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`} 
+                <NavLink
+                  className={({ isActive }) => `nav-link nav-ari-link ${isActive ? 'active' : ''}`}
                   to="/health-records"
                 >
                   Health Records
                 </NavLink>
               </li>
             </ul>
-            
+
             {/* Right side: Notifications & User Profile */}
             <div className="d-flex align-items-center gap-3">
               {/* Hospital Dropdown */}
               <div className="position-relative" ref={hospitalRef}>
-                <div 
+                <div
                   className="d-flex align-items-center gap-2 p-1 pe-2 rounded-pill cursor-pointer border nav-interactive-pill"
                   style={{ background: '#f8f9fa', cursor: 'pointer' }}
                   onClick={() => {
@@ -706,7 +703,7 @@ export default function Navbar() {
                   }}
                   title="Select Hospital"
                 >
-                  <div 
+                  <div
                     className="rounded-circle d-flex align-items-center justify-content-center text-white"
                     style={{ width: '36px', height: '36px', background: '#1E60F4', fontSize: '0.9rem' }}
                   >
@@ -722,8 +719,8 @@ export default function Navbar() {
                 </div>
 
                 {showHospitalMenu && (
-                  <div 
-                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 rounded-3" 
+                  <div
+                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 rounded-3"
                     style={{ right: 0, top: '100%', width: '280px', zIndex: 1050 }}
                   >
                     <div className="p-3 bg-light border-bottom">
@@ -739,8 +736,8 @@ export default function Navbar() {
                           onClick={() => handleSelectHospital(hospital)}
                         >
                           <div className="d-flex align-items-center gap-3">
-                            <div 
-                              className="rounded-circle d-flex align-items-center justify-content-center text-white" 
+                            <div
+                              className="rounded-circle d-flex align-items-center justify-content-center text-white"
                               style={{ width: '32px', height: '32px', background: activeHospital?.id === hospital.id ? '#1E60F4' : '#6c757d' }}
                             >
                               <i className="fas fa-building"></i>
@@ -764,8 +761,8 @@ export default function Navbar() {
 
               {/* Notification Bell */}
               <div className="position-relative" ref={notificationRef}>
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="btn btn-light rounded-circle p-2 position-relative d-flex align-items-center justify-content-center nav-interactive-pill"
                   style={{ width: '40px', height: '40px', background: 'var(--light-color)', border: '1px solid var(--border-color)' }}
                   onClick={() => {
@@ -776,7 +773,7 @@ export default function Navbar() {
                   title="Notifications"
                 >
                   <i className="fas fa-bell text-secondary fs-6"></i>
-                  <span 
+                  <span
                     className="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
                     style={{ transform: 'translate(-30%, 30%) !important' }}
                   >
@@ -786,8 +783,8 @@ export default function Navbar() {
 
                 {/* Notification Dropdown */}
                 {showNotificationMenu && (
-                  <div 
-                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 rounded-3 p-0" 
+                  <div
+                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 rounded-3 p-0"
                     style={{ right: 0, top: '100%', width: '320px', zIndex: 1050, overflow: 'hidden' }}
                   >
                     <div className="p-3 bg-primary text-white d-flex justify-content-between align-items-center">
@@ -820,7 +817,7 @@ export default function Navbar() {
               </div>
 
               <div className="position-relative" ref={profileRef}>
-                <div 
+                <div
                   className="d-flex align-items-center gap-2 p-1 pe-2 rounded-pill cursor-pointer border nav-interactive-pill"
                   style={{ background: '#FFFFFF', cursor: 'pointer' }}
                   onClick={() => {
@@ -831,7 +828,7 @@ export default function Navbar() {
                   }}
                   title="Account Menu"
                 >
-                  <div 
+                  <div
                     className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
                     style={{ width: '36px', height: '36px', background: 'var(--primary-gradient)', fontSize: '0.88rem' }}
                   >
@@ -845,8 +842,8 @@ export default function Navbar() {
 
                 {/* Enhanced Profile Dropdown */}
                 {showProfileMenu && (
-                  <div 
-                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 patient-dropdown-menu" 
+                  <div
+                    className="dropdown-menu dropdown-menu-end show position-absolute mt-2 shadow-lg border-0 patient-dropdown-menu"
                     style={{ right: 0, top: '100%', zIndex: 1050 }}
                   >
                     {/* Active Patient Card Header */}
@@ -976,8 +973,8 @@ export default function Navbar() {
 
                     <div className="dropdown-divider my-1"></div>
 
-                    <button 
-                      className="patient-menu-item text-danger" 
+                    <button
+                      className="patient-menu-item text-danger"
                       onClick={handleLogout}
                     >
                       <span className="patient-menu-item-icon text-danger">
@@ -1011,7 +1008,7 @@ export default function Navbar() {
             <div className="modal-body-custom">
               {/* Profile Header Card */}
               <div className="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-4">
-                <div 
+                <div
                   className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-4"
                   style={{ width: '64px', height: '64px', background: 'var(--primary-gradient)' }}
                 >
@@ -1020,7 +1017,7 @@ export default function Navbar() {
                 <div>
                   <h5 className="mb-0 fw-bold">{activePatient.name}</h5>
                   <div className="text-muted small mb-2">{activePatient.gender}, {activePatient.age} yrs • {activePatient.patientId}</div>
-                  
+
                   <div className="row g-2 mt-2">
                     <div className="col-6">
                       <div className="text-muted small">ABHA Health ID</div>
@@ -1047,7 +1044,7 @@ export default function Navbar() {
               <button className="btn btn-light" onClick={() => setShowProfileModal(false)}>
                 Close
               </button>
-              <button 
+              <button
                 className="btn btn-primary px-4 fw-bold"
                 onClick={() => {
                   showToast('Profile update feature available in account settings.');
@@ -1085,12 +1082,12 @@ export default function Navbar() {
               <h6 className="fw-bold text-dark mb-2">Linked Members ({patients.length})</h6>
               <div className="mb-4">
                 {patients.map((pt) => (
-                  <div 
-                    key={pt.id} 
+                  <div
+                    key={pt.id}
                     className={`family-member-card ${pt.id === activePatientId ? 'is-active' : ''}`}
                   >
                     <div className="d-flex align-items-center gap-3">
-                      <div 
+                      <div
                         className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
                         style={{ width: '44px', height: '44px', background: pt.id === activePatientId ? 'var(--primary-color)' : '#64748B' }}
                       >
@@ -1124,16 +1121,16 @@ export default function Navbar() {
                             <i className="fas fa-user-check me-1"></i> Activate
                           </button>
                         ) : (
-                        <button
-                          type="button"
-                          className="btn btn-outline-primary btn-sm fw-bold"
-                          onClick={() => {
-                            handleSelectPatient(pt);
-                            setShowFamilyModal(false);
-                          }}
-                        >
-                          Switch to {pt.relation}
-                        </button>
+                          <button
+                            type="button"
+                            className="btn btn-outline-primary btn-sm fw-bold"
+                            onClick={() => {
+                              handleSelectPatient(pt);
+                              setShowFamilyModal(false);
+                            }}
+                          >
+                            Switch to {pt.relation}
+                          </button>
                         )
                       ) : (
                         <span className="text-success fw-bold small">
@@ -1141,31 +1138,31 @@ export default function Navbar() {
                         </span>
                       )}
                       {String(pt.status || pt.originalData?.status || '').toUpperCase() !== 'INACTIVE' && (
-                      <button
-                        type="button"
-                        className="btn btn-outline-danger btn-sm fw-bold"
-                        onClick={() => handleDeactivateFamilyMember(pt)}
-                        disabled={
-                          String(pt.id) === String(activePatientId) ||
-                          deactivatingPatientId !== null
-                        }
-                        title={
-                          String(pt.id) === String(activePatientId)
-                            ? 'Switch to another profile before deactivating this patient.'
-                            : 'Deactivate family member'
-                        }
-                      >
-                        {deactivatingPatientId === String(pt.id) ? (
-                          <>
-                            <span className="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-                            Deactivating...
-                          </>
-                        ) : (
-                          <>
-                            <i className="fas fa-user-slash me-1"></i> Deactivate
-                          </>
-                        )}
-                      </button>
+                        <button
+                          type="button"
+                          className="btn btn-outline-danger btn-sm fw-bold"
+                          onClick={() => handleDeactivateFamilyMember(pt)}
+                          disabled={
+                            String(pt.id) === String(activePatientId) ||
+                            deactivatingPatientId !== null
+                          }
+                          title={
+                            String(pt.id) === String(activePatientId)
+                              ? 'Switch to another profile before deactivating this patient.'
+                              : 'Deactivate family member'
+                          }
+                        >
+                          {deactivatingPatientId === String(pt.id) ? (
+                            <>
+                              <span className="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                              Deactivating...
+                            </>
+                          ) : (
+                            <>
+                              <i className="fas fa-user-slash me-1"></i> Deactivate
+                            </>
+                          )}
+                        </button>
                       )}
                     </div>
                   </div>
@@ -1181,11 +1178,11 @@ export default function Navbar() {
                   <div className="row g-2">
                     <div className="col-md-4">
                       <label className="form-label small fw-bold text-muted">Hospital</label>
-                      <select 
-                        className="form-select form-select-sm" 
-                        name="hospitalId" 
-                        value={newMemberForm.hospitalId} 
-                        onChange={handleMemberChange} 
+                      <select
+                        className="form-select form-select-sm"
+                        name="hospitalId"
+                        value={newMemberForm.hospitalId}
+                        onChange={handleMemberChange}
                         required
                       >
                         <option value="">Select Hospital</option>

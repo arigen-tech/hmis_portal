@@ -151,16 +151,16 @@ export default function Dashboard() {
       </div>
 
       {/* Dashboard Content */}
-      <div className="container-custom">
+      <div className="container-custom statsContainer">
         {/* Stats Cards */}
-        <div className="row g-4 mb-5">
+        <div className="row" style={{marginBottom:"30px"}}>
           <div className="col-xl-3 col-md-6">
             <Link to="/appointments?status=completed" className="text-decoration-none d-block h-100" title="View Completed Appointments">
-              <div className="stats-card h-100">
+              <div className="stats-card stat-card--blue h-100">
                 <div className="stats-icon icon-primary">
                   <i className="fas fa-calendar-check"></i>
                 </div>
-                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center" style={{ minHeight: '38px' }}>
+                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center">
                   {isLoadingCounts ? (
                     <span className="spinner-border spinner-border-sm text-primary" role="status" style={{ width: '1.4rem', height: '1.4rem', borderWidth: '2.5px' }}>
                       <span className="visually-hidden">Loading...</span>
@@ -169,18 +169,18 @@ export default function Dashboard() {
                     counts.totalAppointments
                   )}
                 </h3>
-                <p className="text-muted mb-0">Total Appointments</p>
+                <p>Total Appointments</p>
               </div>
             </Link>
           </div>
 
           <div className="col-xl-3 col-md-6">
             <Link to="/appointments?status=pending" className="text-decoration-none d-block h-100" title="View Pending & Upcoming Appointments">
-              <div className="stats-card h-100">
+              <div className="stats-card stat-card--green h-100">
                 <div className="stats-icon icon-success">
                   <i className="fas fa-clock"></i>
                 </div>
-                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center" style={{ minHeight: '38px' }}>
+                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center">
                   {isLoadingCounts ? (
                     <span className="spinner-border spinner-border-sm text-success" role="status" style={{ width: '1.4rem', height: '1.4rem', borderWidth: '2.5px' }}>
                       <span className="visually-hidden">Loading...</span>
@@ -189,18 +189,18 @@ export default function Dashboard() {
                     counts.upcoming
                   )}
                 </h3>
-                <p className="text-muted mb-0">Upcoming</p>
+                <p>Upcoming</p>
               </div>
             </Link>
           </div>
 
           <div className="col-xl-3 col-md-6">
             <Link to="/health-records" className="text-decoration-none d-block h-100" title="View Prescriptions">
-              <div className="stats-card h-100">
+              <div className="stats-card stat-card--amber h-100">
                 <div className="stats-icon icon-warning">
                   <i className="fas fa-prescription"></i>
                 </div>
-                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center" style={{ minHeight: '38px' }}>
+                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center">
                   {isLoadingCounts ? (
                     <span className="spinner-border spinner-border-sm text-warning" role="status" style={{ width: '1.4rem', height: '1.4rem', borderWidth: '2.5px' }}>
                       <span className="visually-hidden">Loading...</span>
@@ -209,18 +209,18 @@ export default function Dashboard() {
                     counts.prescriptions
                   )}
                 </h3>
-                <p className="text-muted mb-0">Prescriptions</p>
+                <p>Prescriptions</p>
               </div>
             </Link>
           </div>
 
           <div className="col-xl-3 col-md-6">
             <Link to="/health-records" className="text-decoration-none d-block h-100" title="View Medical Records">
-              <div className="stats-card h-100">
+              <div className="stats-card stat-card--rose h-100">
                 <div className="stats-icon icon-danger">
                   <i className="fas fa-file-medical"></i>
                 </div>
-                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center" style={{ minHeight: '38px' }}>
+                <h3 className="mt-3 text-dark d-flex align-items-center justify-content-center">
                   {isLoadingCounts ? (
                     <span className="spinner-border spinner-border-sm text-danger" role="status" style={{ width: '1.4rem', height: '1.4rem', borderWidth: '2.5px' }}>
                       <span className="visually-hidden">Loading...</span>
@@ -229,7 +229,7 @@ export default function Dashboard() {
                     counts.medicalRecords
                   )}
                 </h3>
-                <p className="text-muted mb-0">Medical Records</p>
+                <p>Medical Records</p>
               </div>
             </Link>
           </div>
@@ -239,28 +239,28 @@ export default function Dashboard() {
         <div className="row mb-5" id="appointments">
           <div className="col-lg-8">
             <div className="card-ari mb-4">
-              <div className="card-ari-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div className="card-ari-header d-flex justify-content-between align-items-center flex-wrap gap-2" style={{padding: "10px 24px"}}>
                 <h5 className="mb-0">
                   <i className="fas fa-calendar-alt me-2"></i> Upcoming Appointments
                 </h5>
-                <div className="btn-group btn-group-sm">
+                <div className="btn-group btn-group-sm customTabs">
                   <button 
                     type="button" 
-                    className={`btn btn-light ${filter === 'all' ? 'active fw-bold' : ''}`}
+                    className={`btn ${filter === 'all' ? 'active fw-bold' : ''}`}
                     onClick={() => setFilter('all')}
                   >
                     All
                   </button>
                   <button 
                     type="button" 
-                    className={`btn btn-light ${filter === 'confirmed' ? 'active fw-bold' : ''}`}
+                    className={`btn ${filter === 'confirmed' ? 'active fw-bold' : ''}`}
                     onClick={() => setFilter('confirmed')}
                   >
                     Confirmed
                   </button>
                   <button 
                     type="button" 
-                    className={`btn btn-light ${filter === 'pending' ? 'active fw-bold' : ''}`}
+                    className={`btn ${filter === 'pending' ? 'active fw-bold' : ''}`}
                     onClick={() => setFilter('pending')}
                   >
                     Pending
