@@ -139,7 +139,7 @@ export default function GuestLanding() {
       <main className="guest-page">
         <header className="guest-header">
           <a className="guest-brand" href="/" aria-label="Arigen Hospital home">
-            <img src="https://i.postimg.cc/K8xgWmqf/logo-hal.png" alt="ARI-Health Logo" />
+            <img src="ari-health-logo.png" alt="ARI-Health Logo" />
           </a>
           <div className="guest-header-actions">
             <span className="guest-header-note"><i className="fa-solid fa-phone" /> Care desk: 1800 120 400</span>

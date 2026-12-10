@@ -32,7 +32,7 @@
 }
 
 .guest-header {
-  height: 82px;
+  height: 62px;
   border-bottom: 1px solid rgba(23, 43, 43, 0.12);
 }
 
@@ -45,7 +45,7 @@
 .guest-brand img {
   display: block;
   width: auto;
-  height: 52px;
+  height: 38px;
 }
 
 .guest-header-actions {
