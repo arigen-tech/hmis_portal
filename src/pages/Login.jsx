@@ -337,7 +337,8 @@ export default function Login() {
             
             {/* Logo */}
             <div className="logo-section">
-              <img src="https://i.postimg.cc/K8xgWmqf/logo-hal.png" alt="ARI-Health Logo" />
+            <img src="ari-health-logo.png" alt="ARI-Health Logo" />
+              {/* <img src="https://i.postimg.cc/K8xgWmqf/logo-hal.png" alt="ARI-Health Logo" /> */}
             </div>
             
             {/* Medical Animated Illustration */}
@@ -619,16 +620,16 @@ export default function Login() {
               </form>
               
               <div className="footer-info">
-                <p className="text-muted mb-2">
+                <p className="text-muted- mb-2">
                   By logging in, you agree to our{' '}
                   <a href="#terms" className="text-decoration-none">Terms & Conditions</a>{' '}
                   and{' '}
                   <a href="#privacy" className="text-decoration-none">Privacy Policy</a>
                 </p>
-                <p className="text-muted mb-0">
+                <p className="text-muted- mb-0">
                   Need help?{' '}
                   <a href="#support" className="text-decoration-none">Contact Support</a>{' '}
-                  or call 1800-300-9000
+                  or call <a href="tel:01204149597">0120 414 9597</a>
                 </p>
               </div>
             </div>
