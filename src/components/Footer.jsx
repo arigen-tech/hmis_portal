@@ -9,9 +9,10 @@ export default function Footer() {
           <div className="col-lg-4 col-md-6 mb-5">
             <div className="brand-name mb-4">
               <img
-                src="https://i.postimg.cc/K8xgWmqf/logo-hal.png"
+                // src="https://i.postimg.cc/K8xgWmqf/logo-hal.png"
+                src="ari-health-logo.png"
                 alt="ARI-Health Logo"
-                style={{ height: '50px', background: 'var(--light-color)', padding: '6px 12px', borderRadius: '8px' }}
+                style={{ height: '48px', background: 'var(--light-color)', padding: '10px 14px', borderRadius: '8px' }}
               />
             </div>
             <p className="mb-4 text-footer-muted">
