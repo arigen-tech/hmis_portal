@@ -142,7 +142,7 @@ export default function GuestLanding() {
             <img src="ari-health-logo.png" alt="ARI-Health Logo" />
           </a>
           <div className="guest-header-actions">
-            <span className="guest-header-note"><i className="fa-solid fa-phone" /> Care desk: 1800 120 400</span>
+            <span className="guest-header-note"><i className="fa-solid fa-phone" /> Care desk: <a href="tel:01204149597">0120 414 9597</a></span>
             <button type="button" className="guest-login-button" onClick={() => navigate('/login')}>
               <i className="fa-regular fa-user" /> Login
             </button>
